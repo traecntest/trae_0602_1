@@ -1,10 +1,8 @@
-.env
-.vscode
-bin
-obj
-.vs
-.trae
 node_modules
-__pycache__
-logs
-*.log
+.next
+out
+dist
+.DS_Store
+*.pem
+.env.local
+.env.*.local
