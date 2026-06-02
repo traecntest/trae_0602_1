@@ -4,9 +4,8 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { Product } from "@/types";
-import { getAllProducts } from "@/services/productService";
-import { getCmsPage, parseCmsContent } from "@/services/cmsService";
+import { Product, CMSPage } from "@/types";
+import { parseCmsContent } from "@/lib/utils";
 import ProductCard from "@/components/ProductCard";
 import Button from "@/components/ui/Button";
 
@@ -18,12 +17,19 @@ export default function HomePage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [productsData, cmsPage] = await Promise.all([
-          getAllProducts(),
-          getCmsPage("home"),
+        const [productsRes, cmsRes] = await Promise.all([
+          fetch("/api/products"),
+          fetch("/api/cms/home"),
         ]);
-        setProducts(productsData);
-        setCmsContent(parseCmsContent(cmsPage?.content));
+        const productsData = await productsRes.json();
+        const cmsData = await cmsRes.json();
+        
+        if (productsData.success && productsData.data) {
+          setProducts(productsData.data);
+        }
+        if (cmsData.success && cmsData.data) {
+          setCmsContent(parseCmsContent(cmsData.data.content));
+        }
       } catch (error) {
         console.error("Failed to fetch data:", error);
       } finally {

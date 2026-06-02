@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getProductBySlug } from "@/services/productService";
 import { prisma } from "@/lib/prisma";
-import { productSchema } from "@/lib/validation";
+import { productUpdateSchema } from "@/lib/validation";
 
 export async function GET(
   request: Request,
@@ -31,7 +31,7 @@ export async function PUT(
 ) {
   try {
     const body = await request.json();
-    const validated = productSchema.safeParse(body);
+    const validated = productUpdateSchema.safeParse(body);
 
     if (!validated.success) {
       return NextResponse.json(
@@ -40,9 +40,48 @@ export async function PUT(
       );
     }
 
+    const { name, slug, description, basePrice, images, skus } = validated.data;
+
+    const updateData: any = {};
+    if (name !== undefined) updateData.name = name;
+    if (slug !== undefined) updateData.slug = slug;
+    if (description !== undefined) updateData.description = description;
+    if (basePrice !== undefined) updateData.basePrice = basePrice;
+
+    if (images !== undefined) {
+      updateData.images = {
+        deleteMany: {},
+        create: images.map((img) => ({
+          url: img.url,
+          sortOrder: img.sortOrder,
+        })),
+      };
+    }
+
+    if (skus !== undefined) {
+      updateData.skus = {
+        deleteMany: {},
+        create: skus.map((sku) => ({
+          skuCode: sku.skuCode,
+          price: sku.price,
+          stock: sku.stock,
+          attributes: {
+            create: sku.attributes.map((attr) => ({
+              name: attr.name,
+              value: attr.value,
+            })),
+          },
+        })),
+      };
+    }
+
     const product = await prisma.product.update({
       where: { slug: params.slug },
-      data: validated.data,
+      data: updateData,
+      include: {
+        images: true,
+        skus: { include: { attributes: true } },
+      },
     });
 
     return NextResponse.json({ success: true, data: product });

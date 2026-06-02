@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { ArrowLeft, ShoppingCart, Package, CheckCircle } from "lucide-react";
 import Link from "next/link";
-import { getProductBySlug } from "@/services/productService";
 import { useCartStore } from "@/store/cartStore";
 import { SKU, Product } from "@/types";
 import { formatPrice } from "@/lib/utils";

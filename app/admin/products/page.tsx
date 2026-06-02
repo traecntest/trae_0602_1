@@ -16,6 +16,7 @@ import { formatPrice, formatDate } from "@/lib/utils";
 import Button from "@/components/ui/Button";
 import Input from "@/components/ui/Input";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -94,10 +95,12 @@ export default function AdminProductsPage() {
               共 {products.length} 个商品
             </p>
           </div>
-          <Button variant="accent" size="lg">
-            <Plus className="w-5 h-5 mr-2" />
-            添加商品
-          </Button>
+          <Link href="/admin/products/new">
+            <Button variant="accent" size="lg">
+              <Plus className="w-5 h-5 mr-2" />
+              添加商品
+            </Button>
+          </Link>
         </div>
 
         <div className="bg-white rounded-xl shadow-sm border border-primary-100 p-4 mb-6">

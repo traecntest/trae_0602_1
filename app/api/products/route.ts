@@ -28,8 +28,34 @@ export async function POST(request: Request) {
       );
     }
 
+    const { name, slug, description, basePrice, images, skus } = validated.data;
+
     const product = await prisma.product.create({
-      data: validated.data,
+      data: {
+        name,
+        slug,
+        description,
+        basePrice,
+        images: {
+          create: images.map((img) => ({
+            url: img.url,
+            sortOrder: img.sortOrder,
+          })),
+        },
+        skus: {
+          create: skus.map((sku) => ({
+            skuCode: sku.skuCode,
+            price: sku.price,
+            stock: sku.stock,
+            attributes: {
+              create: sku.attributes.map((attr) => ({
+                name: attr.name,
+                value: attr.value,
+              })),
+            },
+          })),
+        },
+      },
       include: {
         images: true,
         skus: { include: { attributes: true } },

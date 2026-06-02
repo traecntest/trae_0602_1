@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Search, Filter } from "lucide-react";
 import { Product } from "@/types";
-import { getAllProducts } from "@/services/productService";
 import ProductCard from "@/components/ProductCard";
 import Input from "@/components/ui/Input";
 
@@ -16,8 +15,11 @@ export default function ProductsPage() {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const data = await getAllProducts();
-        setProducts(data);
+        const res = await fetch("/api/products");
+        const data = await res.json();
+        if (data.success && data.data) {
+          setProducts(data.data);
+        }
       } catch (error) {
         console.error("Failed to fetch products:", error);
       } finally {

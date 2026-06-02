@@ -11,30 +11,37 @@ graph TD
 
 ## 2. 技术描述
 
-- **前端框架**：Next.js 14 (App Router) + React 18 + TypeScript
-- **样式方案**：Tailwind CSS 3 + CSS 变量
-- **数据库**：PostgreSQL + Prisma ORM
-- **状态管理**：Zustand（前端）+ iron-session（服务端 Session）
-- **表单处理**：React Hook Form + Zod 验证
-- **图标库**：lucide-react
-- **富文本编辑**：简单的自定义 Markdown 编辑器
-- **初始化方式**：使用 `create-next-app` 脚手架
+* **前端框架**：Next.js 14 (App Router) + React 18 + TypeScript
+
+* **样式方案**：Tailwind CSS 3 + CSS 变量
+
+* **数据库**：PostgreSQL + Prisma ORM
+
+* **状态管理**：Zustand（前端）+ iron-session（服务端 Session）
+
+* **表单处理**：React Hook Form + Zod 验证
+
+* **图标库**：lucide-react
+
+* **富文本编辑**：简单的自定义 Markdown 编辑器
+
+* **初始化方式**：使用 `create-next-app` 脚手架
 
 ## 3. 路由定义
 
-| Route | 页面 | 用途 |
-|-------|------|------|
-| `/` | 首页 | 品牌展示、精选商品 |
-| `/products` | 商品列表 | 所有商品展示、筛选 |
-| `/products/[slug]` | 商品详情 | SKU 选择、加入购物车 |
-| `/cart` | 购物车 | 商品管理、运费计算 |
-| `/checkout` | 结算页 | 收货信息、模拟支付 |
-| `/orders` | 订单列表 | 查看所有订单 |
-| `/orders/[id]` | 订单详情 | 订单状态追踪 |
-| `/about` | 关于页面 | 品牌介绍 |
-| `/admin/products` | 商品管理 | CRUD 操作 |
-| `/admin/orders` | 订单管理 | 状态管理 |
-| `/admin/cms` | CMS 编辑 | 页面内容编辑 |
+| Route              | 页面     | 用途           |
+| ------------------ | ------ | ------------ |
+| `/`                | 首页     | 品牌展示、精选商品    |
+| `/products`        | 商品列表   | 所有商品展示、筛选    |
+| `/products/[slug]` | 商品详情   | SKU 选择、加入购物车 |
+| `/cart`            | 购物车    | 商品管理、运费计算    |
+| `/checkout`        | 结算页    | 收货信息、模拟支付    |
+| `/orders`          | 订单列表   | 查看所有订单       |
+| `/orders/[id]`     | 订单详情   | 订单状态追踪       |
+| `/about`           | 关于页面   | 品牌介绍         |
+| `/admin/products`  | 商品管理   | CRUD 操作      |
+| `/admin/orders`    | 订单管理   | 状态管理         |
+| `/admin/cms`       | CMS 编辑 | 页面内容编辑       |
 
 ## 4. API 定义
 
@@ -125,26 +132,26 @@ interface CMSPage {
 
 ### 4.2 API 端点
 
-| Method | Path | 描述 |
-|--------|------|------|
-| GET | `/api/products` | 获取商品列表 |
-| GET | `/api/products/[slug]` | 获取商品详情 |
-| POST | `/api/products` | 创建商品（管理员） |
-| PUT | `/api/products/[id]` | 更新商品（管理员） |
-| DELETE | `/api/products/[id]` | 删除商品（管理员） |
-| GET | `/api/cart` | 获取购物车 |
-| POST | `/api/cart/items` | 添加购物车商品 |
-| PUT | `/api/cart/items/[skuId]` | 更新购物车商品数量 |
-| DELETE | `/api/cart/items/[skuId]` | 删除购物车商品 |
-| POST | `/api/cart/shipping` | 计算运费 |
-| POST | `/api/orders` | 创建订单 |
-| GET | `/api/orders` | 获取订单列表 |
-| GET | `/api/orders/[id]` | 获取订单详情 |
-| PUT | `/api/orders/[id]/status` | 更新订单状态 |
-| POST | `/api/orders/[id]/pay` | 模拟支付 |
-| POST | `/api/orders/[id]/return` | 申请退货 |
-| GET | `/api/cms/[slug]` | 获取 CMS 页面 |
-| PUT | `/api/cms/[slug]` | 更新 CMS 页面（管理员） |
+| Method | Path                      | 描述             |
+| ------ | ------------------------- | -------------- |
+| GET    | `/api/products`           | 获取商品列表         |
+| GET    | `/api/products/[slug]`    | 获取商品详情         |
+| POST   | `/api/products`           | 创建商品（管理员）      |
+| PUT    | `/api/products/[id]`      | 更新商品（管理员）      |
+| DELETE | `/api/products/[id]`      | 删除商品（管理员）      |
+| GET    | `/api/cart`               | 获取购物车          |
+| POST   | `/api/cart/items`         | 添加购物车商品        |
+| PUT    | `/api/cart/items/[skuId]` | 更新购物车商品数量      |
+| DELETE | `/api/cart/items/[skuId]` | 删除购物车商品        |
+| POST   | `/api/cart/shipping`      | 计算运费           |
+| POST   | `/api/orders`             | 创建订单           |
+| GET    | `/api/orders`             | 获取订单列表         |
+| GET    | `/api/orders/[id]`        | 获取订单详情         |
+| PUT    | `/api/orders/[id]/status` | 更新订单状态         |
+| POST   | `/api/orders/[id]/pay`    | 模拟支付           |
+| POST   | `/api/orders/[id]/return` | 申请退货           |
+| GET    | `/api/cms/[slug]`         | 获取 CMS 页面      |
+| PUT    | `/api/cms/[slug]`         | 更新 CMS 页面（管理员） |
 
 ## 5. 服务端架构
 
@@ -416,3 +423,4 @@ INSERT INTO cms_pages (slug, title, content) VALUES
     ('home', '首页', '{"hero":{"title":"发现美好生活","subtitle":"精选品质商品，为您的生活添彩"},"featuredTitle":"精选商品"}'),
     ('about', '关于我们', '{"title":"关于我们","content":"我们致力于为客户提供优质的商品和卓越的购物体验。","mission":"让每一次购物都充满惊喜","team":["产品团队","技术团队","客服团队"]}');
 ```
+
