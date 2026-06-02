@@ -25,6 +25,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         <input
           ref={ref}
           id={inputId}
+          aria-invalid={!!error}
           className={cn(
             "w-full px-4 py-3 border rounded-md transition-all duration-200",
             "focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent",
@@ -36,7 +37,9 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {error && (
-          <p className="mt-1 text-sm text-red-600 animate-shake">{error}</p>
+          <p className="mt-1 text-sm text-red-600 animate-shake" role="alert">
+            {error}
+          </p>
         )}
       </div>
     );

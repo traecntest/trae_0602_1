@@ -32,8 +32,10 @@ export default function NewProductPage() {
     register,
     control,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isValid },
     setValue,
+    trigger,
+    clearErrors,
   } = useForm<ProductFormData>({
     resolver: zodResolver(productSchema),
     defaultValues: {
@@ -51,6 +53,7 @@ export default function NewProductPage() {
         },
       ],
     },
+    mode: "onBlur",
   });
 
   const {
@@ -70,6 +73,27 @@ export default function NewProductPage() {
     control,
     name: "skus",
   });
+
+  const handleSubmitForm = async () => {
+    setError(null);
+
+    const isFormValid = await trigger();
+    if (!isFormValid) {
+      setError("请检查表单中的错误后再提交");
+      const firstErrorField = document.querySelector("[aria-invalid='true']");
+      if (firstErrorField) {
+        firstErrorField.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+
+    if (!isValid) {
+      setError("表单验证未通过，请检查所有必填项");
+      return;
+    }
+
+    await handleSubmit(onSubmit)();
+  };
 
   const onSubmit = async (data: ProductFormData) => {
     setIsSubmitting(true);
@@ -151,7 +175,7 @@ export default function NewProductPage() {
           </h1>
         </div>
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
+        <form className="space-y-8">
           {error && (
             <div className="bg-red-50 text-red-600 px-4 py-3 rounded-lg">
               {error}
@@ -427,8 +451,9 @@ export default function NewProductPage() {
             <Button
               variant="accent"
               size="lg"
-              type="submit"
+              type="button"
               isLoading={isSubmitting}
+              onClick={handleSubmitForm}
             >
               <Save className="w-5 h-5 mr-2" />
               保存商品
